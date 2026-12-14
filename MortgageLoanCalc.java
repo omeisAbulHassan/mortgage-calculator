@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Locale;
 import java.text.NumberFormat;
 
 public class MortgageLoanCalc {
@@ -16,7 +17,7 @@ public class MortgageLoanCalc {
         while(true) {
             System.out.print("Principal ($1K - $1M):");
             principal = scanner.nextInt();
-            if (principal>=1000 && principle<=1_000_000)
+            if (principal>=1000 && principal<=1_000_000)
                 break;
             System.out.println("Enter a value between 1000 and 1_000_000");
         }
@@ -40,7 +41,7 @@ public class MortgageLoanCalc {
         }
         double mortgage;
         mortgage = principal * (monthlyInterest *Math.pow(1 + monthlyInterest, numberOfPayments)) / (Math.pow(1 + monthlyInterest, numberOfPayments) - 1);
-        String mortgageFormatted=NumberFormat.getCurrencyInstance().format(mortgage);
-        System.out.print("Mortgage: " + mortageFormatted);
+        String mortgageFormatted=NumberFormat.getCurrencyInstance(Locale.US).format(mortgage);
+        System.out.print("Mortgage: " + mortgageFormatted);
     }
 }
